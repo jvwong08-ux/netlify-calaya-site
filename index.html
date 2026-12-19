@@ -4,16 +4,28 @@
 <meta name="google-site-verification" content="CC-3yZfbPYLR-5ckVG81N2ZNlDr0qe_eulYLqYG0XfE" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calaya Picks</title>
+<title>Calaya Picks | Chicken Coop Supplies, Garden &amp; Homestead Tools</title>
+<meta name="description" content="Browse Calaya’s curated homestead picks for backyard chickens, chicken coops, poultry care, vegetable gardens, irrigation, composting and DIY projects.">
+<link rel="canonical" href="https://netlify-calaya-site.netlify.app/">
+<meta property="og:site_name" content="Calaya Picks">
 <link rel="icon" type="image/png" href="/calaya-logo.png">
 <link rel="apple-touch-icon" href="/calaya-logo.png">
-<meta property="og:title" content="Calaya Picks">
+<meta property="og:title" content="Calaya Picks | Chicken Coop Supplies, Garden &amp; Homestead Tools">
+<meta property="og:description" content="Browse Calaya’s curated homestead picks for backyard chickens, chicken coops, poultry care, vegetable gardens, irrigation, composting and DIY projects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://netlify-calaya-site.netlify.app/">
 <meta property="og:image" content="https://netlify-calaya-site.netlify.app/calaya-logo.png">
 <meta property="og:image:alt" content="Calaya Garden & Wellness logo">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calaya Picks | Chicken Coop Supplies, Garden &amp; Homestead Tools">
+<meta name="twitter:description" content="Browse Calaya’s curated homestead picks for backyard chickens, chicken coops, poultry care, vegetable gardens, irrigation, composting and DIY projects.">
 <meta name="twitter:image" content="https://netlify-calaya-site.netlify.app/calaya-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Calaya Picks","alternateName":"Calaya Garden & Wellness","url":"https://netlify-calaya-site.netlify.app/"}</script>
+<script>
+  document.addEventListener('error', event => {
+    if (event.target.matches?.('img.ph[srcset]')) event.target.removeAttribute('srcset');
+  }, true);
+</script>
 <style>
   :root{--ink:#2F3B2F;--muted:#4F6B4F;--bg:#FAF9F5;--line:#DCE3D6;--card:#FFFFFF;--accent:#2F3B2F}
   *{box-sizing:border-box}
@@ -22,13 +34,14 @@
   header{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
   .logo{width:64px;height:64px;border-radius:50%;background:#DCE3D6;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);font-size:20px}
   .who{flex:1;min-width:200px}
-  .who h2{margin:0;font-size:20px}
+  .who .brand{margin:0;font-weight:700;font-size:20px}
   .who p{margin:2px 0 0;color:var(--muted);font-size:14px}
   .hero{text-align:center;padding:30px 0 18px}
   .hero h1{margin:0;font-size:38px}
   .hero p{margin:8px 0 0;color:var(--muted)}
   .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:10px 0 26px}
   .pill{border:1px solid #B8C4B0;background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}
+  .pill{text-decoration:none}
   .pill.on{background:var(--accent);border-color:var(--accent);color:#FAF9F5}
   input[type=search]{border:1px solid #B8C4B0;border-radius:999px;padding:9px 16px;font-size:14px;min-width:240px;background:#fff;color:var(--ink)}
   .count{text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px}
@@ -44,7 +57,11 @@
   .desc{font-size:13px;color:var(--muted);line-height:1.45;flex:1}
   .btn{margin-top:8px;background:var(--accent);color:#FAF9F5;text-align:center;border-radius:8px;padding:10px;text-decoration:none;font-size:14px;font-weight:600}
   .btn:hover{opacity:.9}
-  .empty{text-align:center;color:var(--muted);padding:40px 0;display:none}
+  .empty{text-align:center;color:var(--muted);padding:40px 0}
+  [hidden]{display:none!important}
+  .section-title h2{font-size:21px;margin:0}
+  .section-intro{font-size:14px;font-weight:400;line-height:1.5;color:var(--muted);margin:7px 0 0}
+  .name,.desc{margin:0}
   footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
 </style>
 </head>
@@ -53,21 +70,629 @@
   <header>
     <img class="logo" src="/calaya-logo.png" width="64" height="64" alt="Calaya Garden & Wellness logo">
     <div class="who">
-      <h2>Calaya Garden &amp; Wellness</h2>
+      <div class="brand">Calaya Garden &amp; Wellness</div>
       <p>Homestead picks for coops, gardens and chickens</p>
     </div>
   </header>
 
-  <div class="controls" id="cats" aria-label="Browse by use"></div>
+  <nav class="controls" id="cats" aria-label="Browse by use">
+    <a class="pill on" href="#grid" data-cat="All" aria-current="true">All</a>
+    <a class="pill" href="#coop-run" data-cat="Coop &amp; Run">Coop &amp; Run</a>
+    <a class="pill" href="#poultry-feed-care" data-cat="Poultry Feed &amp; Care">Poultry Feed &amp; Care</a>
+    <a class="pill" href="#hatching-brooding" data-cat="Hatching &amp; Brooding">Hatching &amp; Brooding</a>
+    <a class="pill" href="#garden-growing" data-cat="Garden &amp; Growing">Garden &amp; Growing</a>
+    <a class="pill" href="#water-irrigation" data-cat="Water &amp; Irrigation">Water &amp; Irrigation</a>
+    <a class="pill" href="#composting-soil" data-cat="Composting &amp; Soil">Composting &amp; Soil</a>
+    <a class="pill" href="#livestock-beekeeping" data-cat="Livestock &amp; Beekeeping">Livestock &amp; Beekeeping</a>
+    <a class="pill" href="#fencing-diy" data-cat="Fencing &amp; DIY">Fencing &amp; DIY</a>
+    <a class="pill" href="#off-grid-living" data-cat="Off-Grid Living">Off-Grid Living</a>
+  </nav>
+  <main>
   <div class="hero">
     <h1>Calaya Picks</h1>
-    <p>Products we use and recommend</p>
+    <p>Products we use and recommend for backyard chickens, gardens and homesteading.</p>
   </div>
 
-  <div class="controls"><input type="search" id="q" placeholder="Search products"></div>
-  <div class="count" id="count"></div>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty">No products match that search.</div>
+  <div class="controls"><input type="search" id="q" aria-label="Search products" placeholder="Search products"></div>
+  <div class="count" id="count" aria-live="polite">62 products</div>
+  <div class="grid" id="grid">
+    <div class="section-title" id="coop-run" data-category="Coop &amp; Run">
+      <h2>Coop &amp; Run</h2>
+      <p class="section-intro">Start with your flock size, coop openings and local weather. Compare doors, nesting boxes, roosts, run materials and ventilation before choosing a setup.</p>
+    </div>
+    <article class="card" id="m-01">
+      <img class="ph" width="9" height="16" alt="Automatic Chicken Coop Door" loading="eager" fetchpriority="high" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-01.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-01.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-01.jpg&amp;w=768&amp;q=80 768w" src="images/m-01.jpg" data-imgs="images/m-01.jpg,images/m-01-b.jpg,images/m-01-c.jpg,images/m-01-d.jpg" data-i="0" title="Tap for more photos" tabindex="0" role="button" aria-label="Show next photo of Automatic Chicken Coop Door">
+      <div class="body">
+        <div class="tag">Coop &amp; Run</div>
+        <h3 class="name">Automatic Chicken Coop Door</h3>
+        <p class="desc">Opens and closes the coop door on its own at dawn and dusk.</p>
+        <a class="btn" href="https://link.amazon/B0ddAWNGY" target="_blank" rel="sponsored noopener" aria-label="Get Automatic Chicken Coop Door on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-02">
+      <img class="ph" width="9" height="16" alt="Automatic Coop Door" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-02.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-02.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-02.jpg&amp;w=768&amp;q=80 768w" src="images/m-02.jpg" data-imgs="images/m-02.jpg,images/m-02-b.jpg,images/m-02-c.jpg,images/m-02-d.jpg" data-i="0" title="Tap for more photos" tabindex="0" role="button" aria-label="Show next photo of Automatic Coop Door">
+      <div class="body">
+        <div class="tag">Coop &amp; Run</div>
+        <h3 class="name">Automatic Coop Door</h3>
+        <p class="desc">A second automatic door option for the pop hole.</p>
+        <a class="btn" href="https://link.amazon/B0gCCbsqG" target="_blank" rel="sponsored noopener" aria-label="Get Automatic Coop Door on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-05">
+      <img class="ph" width="9" height="16" alt="Roll-Away Nesting Boxes" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-05.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-05.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-05.jpg&amp;w=768&amp;q=80 768w" src="images/m-05.jpg" data-imgs="images/m-05.jpg,images/m-05-b.jpg,images/m-05-c.jpg,images/m-05-d.jpg" data-i="0" title="Tap for more photos" tabindex="0" role="button" aria-label="Show next photo of Roll-Away Nesting Boxes">
+      <div class="body">
+        <div class="tag">Coop &amp; Run</div>
+        <h3 class="name">Roll-Away Nesting Boxes</h3>
+        <p class="desc">Eggs roll out of reach, so they stay clean and unpecked.</p>
+        <a class="btn" href="https://link.amazon/B05oeeHy6" target="_blank" rel="sponsored noopener" aria-label="Get Roll-Away Nesting Boxes on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-06">
+      <img class="ph" width="9" height="16" alt="Predator-Proof Hardware Cloth" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-06.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-06.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-06.jpg&amp;w=768&amp;q=80 768w" src="images/m-06.jpg" data-imgs="images/m-06.jpg,images/m-06-b.jpg,images/m-06-c.jpg,images/m-06-d.jpg" data-i="0" title="Tap for more photos" tabindex="0" role="button" aria-label="Show next photo of Predator-Proof Hardware Cloth">
+      <div class="body">
+        <div class="tag">Coop &amp; Run</div>
+        <h3 class="name">Predator-Proof Hardware Cloth</h3>
+        <p class="desc">Welded mesh for runs, vents and windows that keeps predators out.</p>
+        <a class="btn" href="https://link.amazon/B00N7XFuz" target="_blank" rel="sponsored noopener" aria-label="Get Predator-Proof Hardware Cloth on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-07">
+      <img class="ph" width="9" height="16" alt="Poultry Electric Netting Kit" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-07-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-07-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-07-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-07-a.jpg">
+      <div class="body">
+        <div class="tag">Coop &amp; Run</div>
+        <h3 class="name">Poultry Electric Netting Kit</h3>
+        <p class="desc">Portable electric fencing for free-range areas.</p>
+        <a class="btn" href="https://link.amazon/B04fG27r4" target="_blank" rel="sponsored noopener" aria-label="Get Poultry Electric Netting Kit on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-09">
+      <img class="ph" width="9" height="16" alt="Chicken Coop Ventilation Fan" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-09-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-09-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-09-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-09-a.jpg">
+      <div class="body">
+        <div class="tag">Coop &amp; Run</div>
+        <h3 class="name">Chicken Coop Ventilation Fan</h3>
+        <p class="desc">Moves hot, damp air out of the coop in summer.</p>
+        <a class="btn" href="https://link.amazon/B0i4kTdmq" target="_blank" rel="sponsored noopener" aria-label="Get Chicken Coop Ventilation Fan on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-10">
+      <img class="ph" width="9" height="16" alt="Coop Vent Fan" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-10-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-10-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-10-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-10-a.jpg">
+      <div class="body">
+        <div class="tag">Coop &amp; Run</div>
+        <h3 class="name">Coop Vent Fan</h3>
+        <p class="desc">A second fan option for coop airflow.</p>
+        <a class="btn" href="https://link.amazon/B00S89KkR" target="_blank" rel="sponsored noopener" aria-label="Get Coop Vent Fan on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-33">
+      <img class="ph" width="9" height="16" alt="Chicken Run Cover Netting" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-33-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-33-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-33-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-33-a.jpg">
+      <div class="body">
+        <div class="tag">Coop &amp; Run</div>
+        <h3 class="name">Chicken Run Cover Netting</h3>
+        <p class="desc">Covers the run to stop hawks and keep hens in.</p>
+        <a class="btn" href="https://link.amazon/B01MWRZPd" target="_blank" rel="sponsored noopener" aria-label="Get Chicken Run Cover Netting on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-35">
+      <img class="ph" width="9" height="16" alt="Hemp Coop Bedding" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-35-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-35-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-35-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-35-a.jpg">
+      <div class="body">
+        <div class="tag">Coop &amp; Run</div>
+        <h3 class="name">Hemp Coop Bedding</h3>
+        <p class="desc">Absorbent, low-dust bedding for the coop floor.</p>
+        <a class="btn" href="https://link.amazon/B09Kw6gSA" target="_blank" rel="sponsored noopener" aria-label="Get Hemp Coop Bedding on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-53">
+      <img class="ph" width="9" height="16" alt="Bedding and Manure Fork" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-53-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-53-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-53-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-53-a.jpg">
+      <div class="body">
+        <div class="tag">Coop &amp; Run</div>
+        <h3 class="name">Bedding and Manure Fork</h3>
+        <p class="desc">For mucking out old bedding.</p>
+        <a class="btn" href="https://link.amazon/B0hxDTiaJ" target="_blank" rel="sponsored noopener" aria-label="Get Bedding and Manure Fork on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-61">
+      <img class="ph" width="9" height="16" alt="Coop Poop Board Liner and Scoop" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-61-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-61-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-61-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-61-a.jpg">
+      <div class="body">
+        <div class="tag">Coop &amp; Run</div>
+        <h3 class="name">Coop Poop Board Liner and Scoop</h3>
+        <p class="desc">Makes daily coop clean-up quick.</p>
+        <a class="btn" href="https://link.amazon/B0bzgEwP1" target="_blank" rel="sponsored noopener" aria-label="Get Coop Poop Board Liner and Scoop on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-62">
+      <img class="ph" width="9" height="16" alt="Wooden Chicken Roosting Bars" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-62-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-62-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-62-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-62-a.jpg">
+      <div class="body">
+        <div class="tag">Coop &amp; Run</div>
+        <h3 class="name">Wooden Chicken Roosting Bars</h3>
+        <p class="desc">Easy-to-assemble perches for 10 to 12 chickens.</p>
+        <a class="btn" href="https://link.amazon/B0b6T4Rj6" target="_blank" rel="sponsored noopener" aria-label="Get Wooden Chicken Roosting Bars on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <div class="section-title" id="poultry-feed-care" data-category="Poultry Feed &amp; Care">
+      <h2>Poultry Feed &amp; Care</h2>
+      <p class="section-intro">Consider flock size, ease of cleaning and how much feed or water each container holds. Choose poultry care products suitable for your birds.</p>
+    </div>
+    <article class="card" id="m-03">
+      <img class="ph" width="9" height="16" alt="Insulated Stay-Clean Poultry Feeder/Waterer" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-03.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-03.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-03.jpg&amp;w=768&amp;q=80 768w" src="images/m-03.jpg" data-imgs="images/m-03.jpg,images/m-03-b.jpg,images/m-03-c.jpg,images/m-03-d.jpg" data-i="0" title="Tap for more photos" tabindex="0" role="button" aria-label="Show next photo of Insulated Stay-Clean Poultry Feeder/Waterer">
+      <div class="body">
+        <div class="tag">Poultry Feed &amp; Care</div>
+        <h3 class="name">Insulated Stay-Clean Poultry Feeder/Waterer</h3>
+        <p class="desc">Keeps feed or water clean and off the coop floor.</p>
+        <a class="btn" href="https://link.amazon/B0bYZj9y4" target="_blank" rel="sponsored noopener" aria-label="Get Insulated Stay-Clean Poultry Feeder/Waterer on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-11">
+      <img class="ph" width="9" height="16" alt="Hanging Bucket Feeder Kit" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-11-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-11-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-11-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-11-a.jpg">
+      <div class="body">
+        <div class="tag">Poultry Feed &amp; Care</div>
+        <h3 class="name">Hanging Bucket Feeder Kit</h3>
+        <p class="desc">Turn a bucket into a hanging feeder that cuts waste.</p>
+        <a class="btn" href="https://link.amazon/B08jPMj1w" target="_blank" rel="sponsored noopener" aria-label="Get Hanging Bucket Feeder Kit on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-29">
+      <img class="ph" width="9" height="16" alt="DIY Horizontal Nipple Waterer Kit" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-29-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-29-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-29-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-29-a.jpg">
+      <div class="body">
+        <div class="tag">Poultry Feed &amp; Care</div>
+        <h3 class="name">DIY Horizontal Nipple Waterer Kit</h3>
+        <p class="desc">Build a clean, drip-free waterer from a bucket or pipe.</p>
+        <a class="btn" href="https://link.amazon/B03DlUB3D" target="_blank" rel="sponsored noopener" aria-label="Get DIY Horizontal Nipple Waterer Kit on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-30">
+      <img class="ph" width="9" height="16" alt="Dried Mealworms" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-30-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-30-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-30-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-30-a.jpg">
+      <div class="body">
+        <div class="tag">Poultry Feed &amp; Care</div>
+        <h3 class="name">Dried Mealworms</h3>
+        <p class="desc">A protein-rich treat hens love.</p>
+        <a class="btn" href="https://link.amazon/B08iLdnr6" target="_blank" rel="sponsored noopener" aria-label="Get Dried Mealworms on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-31">
+      <img class="ph" width="9" height="16" alt="Dried Mealworm Treats" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-31-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-31-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-31-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-31-a.jpg">
+      <div class="body">
+        <div class="tag">Poultry Feed &amp; Care</div>
+        <h3 class="name">Dried Mealworm Treats</h3>
+        <p class="desc">Another mealworm treat option.</p>
+        <a class="btn" href="https://link.amazon/B062Dj65F" target="_blank" rel="sponsored noopener" aria-label="Get Dried Mealworm Treats on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-34">
+      <img class="ph" width="9" height="16" alt="Heated Poultry Waterer Base" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-34-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-34-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-34-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-34-a.jpg">
+      <div class="body">
+        <div class="tag">Poultry Feed &amp; Care</div>
+        <h3 class="name">Heated Poultry Waterer Base</h3>
+        <p class="desc">Keeps water from freezing through winter.</p>
+        <a class="btn" href="https://link.amazon/B04dwPhKK" target="_blank" rel="sponsored noopener" aria-label="Get Heated Poultry Waterer Base on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-36">
+      <img class="ph" width="9" height="16" alt="Poultry Wound Care Spray" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-36-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-36-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-36-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-36-a.jpg">
+      <div class="body">
+        <div class="tag">Poultry Feed &amp; Care</div>
+        <h3 class="name">Poultry Wound Care Spray</h3>
+        <p class="desc">Keep on hand for pecks and scrapes.</p>
+        <a class="btn" href="https://link.amazon/B00XrIhy8" target="_blank" rel="sponsored noopener" aria-label="Get Poultry Wound Care Spray on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-63">
+      <img class="ph" width="9" height="16" alt="Hanging Chicken Feeder and Waterer Set" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-63-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-63-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-63-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-63-a.jpg">
+      <div class="body">
+        <div class="tag">Poultry Feed &amp; Care</div>
+        <h3 class="name">Hanging Chicken Feeder and Waterer Set</h3>
+        <p class="desc">A large hanging feeder and waterer pair for a growing flock.</p>
+        <a class="btn" href="https://link.amazon/B0aETKXOq" target="_blank" rel="sponsored noopener" aria-label="Get Hanging Chicken Feeder and Waterer Set on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-64">
+      <img class="ph" width="9" height="16" alt="Chicken Harness" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-64-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-64-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-64-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-64-a.jpg">
+      <div class="body">
+        <div class="tag">Poultry Feed &amp; Care</div>
+        <h3 class="name">Chicken Harness</h3>
+        <p class="desc">Adjustable harness for supervised outings.</p>
+        <a class="btn" href="https://link.amazon/B05qCvST0" target="_blank" rel="sponsored noopener" aria-label="Get Chicken Harness on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <div class="section-title" id="hatching-brooding" data-category="Hatching &amp; Brooding">
+      <h2>Hatching &amp; Brooding</h2>
+      <p class="section-intro">Check egg capacity, temperature controls and the space available for your chicks. Prepare brooding supplies before hatch day.</p>
+    </div>
+    <article class="card" id="m-08">
+      <img class="ph" width="9" height="16" alt="Chick Brooder Heat Plate" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-08-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-08-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-08-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-08-a.jpg">
+      <div class="body">
+        <div class="tag">Hatching &amp; Brooding</div>
+        <h3 class="name">Chick Brooder Heat Plate</h3>
+        <p class="desc">A safer alternative to a heat lamp for young chicks.</p>
+        <a class="btn" href="https://link.amazon/B04msD9fv" target="_blank" rel="sponsored noopener" aria-label="Get Chick Brooder Heat Plate on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-13">
+      <img class="ph" width="9" height="16" alt="Digital Egg Incubator" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-13-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-13-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-13-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-13-a.jpg">
+      <div class="body">
+        <div class="tag">Hatching &amp; Brooding</div>
+        <h3 class="name">Digital Egg Incubator</h3>
+        <p class="desc">Hatch your own chicks with steady temperature control.</p>
+        <a class="btn" href="https://link.amazon/B0ayWJ1Xo" target="_blank" rel="sponsored noopener" aria-label="Get Digital Egg Incubator on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-14">
+      <img class="ph" width="9" height="16" alt="Small-Batch Egg Incubator" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-14-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-14-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-14-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-14-a.jpg">
+      <div class="body">
+        <div class="tag">Hatching &amp; Brooding</div>
+        <h3 class="name">Small-Batch Egg Incubator</h3>
+        <p class="desc">Another incubator option for small hatches.</p>
+        <a class="btn" href="https://link.amazon/B028oejzK" target="_blank" rel="sponsored noopener" aria-label="Get Small-Batch Egg Incubator on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-32">
+      <img class="ph" width="9" height="16" alt="Egg Candler" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-32-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-32-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-32-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-32-a.jpg">
+      <div class="body">
+        <div class="tag">Hatching &amp; Brooding</div>
+        <h3 class="name">Egg Candler</h3>
+        <p class="desc">Check which eggs are developing during incubation.</p>
+        <a class="btn" href="https://link.amazon/B0d5AGVjz" target="_blank" rel="sponsored noopener" aria-label="Get Egg Candler on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <div class="section-title" id="garden-growing" data-category="Garden &amp; Growing">
+      <h2>Garden &amp; Growing</h2>
+      <p class="section-intro">Plan around your growing space, crops and season. Compare raised beds, seed trays, trellises and pruning tools for the jobs you need to do.</p>
+    </div>
+    <article class="card" id="m-15">
+      <img class="ph" width="9" height="16" alt="Heavy-Duty Pruning Shears" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-15-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-15-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-15-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-15-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Heavy-Duty Pruning Shears</h3>
+        <p class="desc">Clean cuts on stems and small branches.</p>
+        <a class="btn" href="https://link.amazon/B0cnRkPeg" target="_blank" rel="sponsored noopener" aria-label="Get Heavy-Duty Pruning Shears on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-16">
+      <img class="ph" width="9" height="16" alt="Raised Garden Bed Kit" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-16-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-16-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-16-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-16-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Raised Garden Bed Kit</h3>
+        <p class="desc">A quick way to start growing vegetables in good soil.</p>
+        <a class="btn" href="https://link.amazon/B03hgrG69" target="_blank" rel="sponsored noopener" aria-label="Get Raised Garden Bed Kit on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-17">
+      <img class="ph" width="9" height="16" alt="Raised Bed Kit" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-17-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-17-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-17-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-17-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Raised Bed Kit</h3>
+        <p class="desc">Another raised bed kit option.</p>
+        <a class="btn" href="https://link.amazon/B09zVoeZ2" target="_blank" rel="sponsored noopener" aria-label="Get Raised Bed Kit on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-18">
+      <img class="ph" width="9" height="16" alt="Seed Starting Trays" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-18-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-18-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-18-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-18-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Seed Starting Trays</h3>
+        <p class="desc">Start seedlings indoors before the season begins.</p>
+        <a class="btn" href="https://link.amazon/B03QRwiwM" target="_blank" rel="sponsored noopener" aria-label="Get Seed Starting Trays on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-19">
+      <img class="ph" width="9" height="16" alt="Seedling Trays" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-19-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-19-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-19-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-19-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Seedling Trays</h3>
+        <p class="desc">Another tray set for starting seeds.</p>
+        <a class="btn" href="https://link.amazon/B05pY1yOh" target="_blank" rel="sponsored noopener" aria-label="Get Seedling Trays on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-22">
+      <img class="ph" width="9" height="16" alt="Garden Trellis Netting" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-22-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-22-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-22-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-22-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Garden Trellis Netting</h3>
+        <p class="desc">Support for climbing beans, peas and cucumbers.</p>
+        <a class="btn" href="https://link.amazon/B01gUbxbl" target="_blank" rel="sponsored noopener" aria-label="Get Garden Trellis Netting on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-23">
+      <img class="ph" width="9" height="16" alt="Climbing Plant Netting" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-23-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-23-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-23-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-23-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Climbing Plant Netting</h3>
+        <p class="desc">Another trellis netting option.</p>
+        <a class="btn" href="https://link.amazon/B0bxINX83" target="_blank" rel="sponsored noopener" aria-label="Get Climbing Plant Netting on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-27">
+      <img class="ph" width="9" height="16" alt="Shade Cloth" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-27-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-27-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-27-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-27-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Shade Cloth</h3>
+        <p class="desc">Protects plants from harsh afternoon sun.</p>
+        <a class="btn" href="https://link.amazon/B088tSR50" target="_blank" rel="sponsored noopener" aria-label="Get Shade Cloth on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-28">
+      <img class="ph" width="9" height="16" alt="Garden Shade Cloth" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-28-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-28-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-28-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-28-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Garden Shade Cloth</h3>
+        <p class="desc">Another shade cloth option.</p>
+        <a class="btn" href="https://link.amazon/B04MXzlRI" target="_blank" rel="sponsored noopener" aria-label="Get Garden Shade Cloth on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-41">
+      <img class="ph" width="9" height="16" alt="Potato Grow Bags" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-41-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-41-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-41-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-41-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Potato Grow Bags</h3>
+        <p class="desc">Grow potatoes in small spaces with easy harvest.</p>
+        <a class="btn" href="https://link.amazon/B0e3zuNS9" target="_blank" rel="sponsored noopener" aria-label="Get Potato Grow Bags on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-45">
+      <img class="ph" width="9" height="16" alt="Bypass Loppers" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-45-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-45-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-45-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-45-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Bypass Loppers</h3>
+        <p class="desc">Long handles for thicker branches.</p>
+        <a class="btn" href="https://link.amazon/B02DaSkXO" target="_blank" rel="sponsored noopener" aria-label="Get Bypass Loppers on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-46">
+      <img class="ph" width="9" height="16" alt="Vertical Wall Planter" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-46-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-46-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-46-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-46-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Vertical Wall Planter</h3>
+        <p class="desc">Grow herbs on a wall or fence.</p>
+        <a class="btn" href="https://link.amazon/B01LZNjXI" target="_blank" rel="sponsored noopener" aria-label="Get Vertical Wall Planter on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-47">
+      <img class="ph" width="9" height="16" alt="Mushroom Grow Kit" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-47-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-47-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-47-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-47-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Mushroom Grow Kit</h3>
+        <p class="desc">An easy start to growing your own mushrooms.</p>
+        <a class="btn" href="https://link.amazon/B07IYrISm" target="_blank" rel="sponsored noopener" aria-label="Get Mushroom Grow Kit on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-48">
+      <img class="ph" width="9" height="16" alt="Garden Arch Trellis" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-48-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-48-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-48-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-48-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Garden Arch Trellis</h3>
+        <p class="desc">A sturdy arch for vines and climbing plants.</p>
+        <a class="btn" href="https://link.amazon/B0eNTEbzl" target="_blank" rel="sponsored noopener" aria-label="Get Garden Arch Trellis on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-50">
+      <img class="ph" width="9" height="16" alt="Seedling Heat Mat" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-50-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-50-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-50-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-50-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Seedling Heat Mat</h3>
+        <p class="desc">Gentle bottom heat for faster germination.</p>
+        <a class="btn" href="https://link.amazon/B0b99ulfx" target="_blank" rel="sponsored noopener" aria-label="Get Seedling Heat Mat on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-51">
+      <img class="ph" width="9" height="16" alt="Garden Dump Cart" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-51-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-51-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-51-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-51-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Garden Dump Cart</h3>
+        <p class="desc">Haul soil, mulch and feed around the yard.</p>
+        <a class="btn" href="https://link.amazon/B0hDJ4pkH" target="_blank" rel="sponsored noopener" aria-label="Get Garden Dump Cart on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-52">
+      <img class="ph" width="9" height="16" alt="Heavy-Load Garden Dump Cart" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-52-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-52-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-52-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-52-a.jpg">
+      <div class="body">
+        <div class="tag">Garden &amp; Growing</div>
+        <h3 class="name">Heavy-Load Garden Dump Cart</h3>
+        <p class="desc">Another cart option for heavy loads.</p>
+        <a class="btn" href="https://link.amazon/B0hXuZJ1r" target="_blank" rel="sponsored noopener" aria-label="Get Heavy-Load Garden Dump Cart on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <div class="section-title" id="water-irrigation" data-category="Water &amp; Irrigation">
+      <h2>Water &amp; Irrigation</h2>
+      <p class="section-intro">Match irrigation to your water source, garden layout and plant needs. Compare drip kits, soaker hoses and watering timers before building a system.</p>
+    </div>
+    <article class="card" id="m-20">
+      <img class="ph" width="9" height="16" alt="Drip Irrigation Kit" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-20-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-20-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-20-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-20-a.jpg">
+      <div class="body">
+        <div class="tag">Water &amp; Irrigation</div>
+        <h3 class="name">Drip Irrigation Kit</h3>
+        <p class="desc">Waters at the roots and saves water.</p>
+        <a class="btn" href="https://link.amazon/B04Dauhcj" target="_blank" rel="sponsored noopener" aria-label="Get Drip Irrigation Kit on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-21">
+      <img class="ph" width="9" height="16" alt="Soil Moisture Meter" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-21-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-21-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-21-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-21-a.jpg">
+      <div class="body">
+        <div class="tag">Water &amp; Irrigation</div>
+        <h3 class="name">Soil Moisture Meter</h3>
+        <p class="desc">Know when your plants actually need water.</p>
+        <a class="btn" href="https://link.amazon/B0jgH8vFo" target="_blank" rel="sponsored noopener" aria-label="Get Soil Moisture Meter on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-25">
+      <img class="ph" width="9" height="16" alt="Garden Hose Timer" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-25-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-25-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-25-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-25-a.jpg">
+      <div class="body">
+        <div class="tag">Water &amp; Irrigation</div>
+        <h3 class="name">Garden Hose Timer</h3>
+        <p class="desc">Waters on a schedule, even when you&#39;re away.</p>
+        <a class="btn" href="https://link.amazon/B04YITYfW" target="_blank" rel="sponsored noopener" aria-label="Get Garden Hose Timer on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-26">
+      <img class="ph" width="9" height="16" alt="Hose Watering Timer" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-26-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-26-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-26-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-26-a.jpg">
+      <div class="body">
+        <div class="tag">Water &amp; Irrigation</div>
+        <h3 class="name">Hose Watering Timer</h3>
+        <p class="desc">Another hose timer option.</p>
+        <a class="btn" href="https://link.amazon/B04TzihHu" target="_blank" rel="sponsored noopener" aria-label="Get Hose Watering Timer on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-49">
+      <img class="ph" width="9" height="16" alt="Soaker Hose" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-49-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-49-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-49-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-49-a.jpg">
+      <div class="body">
+        <div class="tag">Water &amp; Irrigation</div>
+        <h3 class="name">Soaker Hose</h3>
+        <p class="desc">Slow, even watering along garden rows.</p>
+        <a class="btn" href="https://link.amazon/B0bPDakew" target="_blank" rel="sponsored noopener" aria-label="Get Soaker Hose on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-54">
+      <img class="ph" width="9" height="16" alt="Rain Barrel (50 gal)" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-54-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-54-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-54-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-54-a.jpg">
+      <div class="body">
+        <div class="tag">Water &amp; Irrigation</div>
+        <h3 class="name">Rain Barrel (50 gal)</h3>
+        <p class="desc">Collect rainwater for the garden.</p>
+        <a class="btn" href="https://link.amazon/B01FhGNXj" target="_blank" rel="sponsored noopener" aria-label="Get Rain Barrel (50 gal) on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-55">
+      <img class="ph" width="9" height="16" alt="Rain Chain" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-55-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-55-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-55-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-55-a.jpg">
+      <div class="body">
+        <div class="tag">Water &amp; Irrigation</div>
+        <h3 class="name">Rain Chain</h3>
+        <p class="desc">Guides roof water down to a barrel or bed.</p>
+        <a class="btn" href="https://link.amazon/B05AuP6z2" target="_blank" rel="sponsored noopener" aria-label="Get Rain Chain on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <div class="section-title" id="composting-soil" data-category="Composting &amp; Soil">
+      <h2>Composting &amp; Soil</h2>
+      <p class="section-intro">Choose a composting system that fits your space and the kind of garden or kitchen scraps you produce. Consider access for checking and turning the contents.</p>
+    </div>
+    <article class="card" id="m-24">
+      <img class="ph" width="9" height="16" alt="Compost Tumbler" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-24-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-24-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-24-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-24-a.jpg">
+      <div class="body">
+        <div class="tag">Composting &amp; Soil</div>
+        <h3 class="name">Compost Tumbler</h3>
+        <p class="desc">Turn kitchen and garden scraps into compost.</p>
+        <a class="btn" href="https://link.amazon/B08fti0I2" target="_blank" rel="sponsored noopener" aria-label="Get Compost Tumbler on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-42">
+      <img class="ph" width="9" height="16" alt="Worm Composting Bin" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-42-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-42-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-42-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-42-a.jpg">
+      <div class="body">
+        <div class="tag">Composting &amp; Soil</div>
+        <h3 class="name">Worm Composting Bin</h3>
+        <p class="desc">Make rich worm castings from food scraps.</p>
+        <a class="btn" href="https://link.amazon/B04vpPYTr" target="_blank" rel="sponsored noopener" aria-label="Get Worm Composting Bin on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-43">
+      <img class="ph" width="9" height="16" alt="Worm Bin" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-43-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-43-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-43-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-43-a.jpg">
+      <div class="body">
+        <div class="tag">Composting &amp; Soil</div>
+        <h3 class="name">Worm Bin</h3>
+        <p class="desc">Another worm bin option.</p>
+        <a class="btn" href="https://link.amazon/B08xH8Rxt" target="_blank" rel="sponsored noopener" aria-label="Get Worm Bin on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-44">
+      <img class="ph" width="9" height="16" alt="Compost Thermometer" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-44-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-44-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-44-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-44-a.jpg">
+      <div class="body">
+        <div class="tag">Composting &amp; Soil</div>
+        <h3 class="name">Compost Thermometer</h3>
+        <p class="desc">Check that your pile is hot enough to break down.</p>
+        <a class="btn" href="https://link.amazon/B0cbt9jdE" target="_blank" rel="sponsored noopener" aria-label="Get Compost Thermometer on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <div class="section-title" id="livestock-beekeeping" data-category="Livestock &amp; Beekeeping">
+      <h2>Livestock &amp; Beekeeping</h2>
+      <p class="section-intro">Compare equipment capacity and ease of use for your animals and hive setup. Check compatibility with your existing equipment before buying.</p>
+    </div>
+    <article class="card" id="m-37">
+      <img class="ph" width="9" height="16" alt="Slow-Feed Hay Net" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-37-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-37-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-37-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-37-a.jpg">
+      <div class="body">
+        <div class="tag">Livestock &amp; Beekeeping</div>
+        <h3 class="name">Slow-Feed Hay Net</h3>
+        <p class="desc">Cuts hay waste for goats and other livestock.</p>
+        <a class="btn" href="https://link.amazon/B0aInH8GX" target="_blank" rel="sponsored noopener" aria-label="Get Slow-Feed Hay Net on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-58">
+      <img class="ph" width="9" height="16" alt="Flow Hive" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-58-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-58-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-58-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-58-a.jpg">
+      <div class="body">
+        <div class="tag">Livestock &amp; Beekeeping</div>
+        <h3 class="name">Flow Hive</h3>
+        <p class="desc">A beehive designed for easier honey harvesting.</p>
+        <a class="btn" href="https://link.amazon/B0dnEhZl9" target="_blank" rel="sponsored noopener" aria-label="Get Flow Hive on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <div class="section-title" id="fencing-diy" data-category="Fencing &amp; DIY">
+      <h2>Fencing &amp; DIY</h2>
+      <p class="section-intro">Measure the length and height of the fence or build, then match posts, hardware and tools to the materials you plan to use.</p>
+    </div>
+    <article class="card" id="m-38">
+      <img class="ph" width="9" height="16" alt="Steel T-Posts" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-38-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-38-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-38-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-38-a.jpg">
+      <div class="body">
+        <div class="tag">Fencing &amp; DIY</div>
+        <h3 class="name">Steel T-Posts</h3>
+        <p class="desc">The backbone of most homestead fencing.</p>
+        <a class="btn" href="https://link.amazon/B07pslFOG" target="_blank" rel="sponsored noopener" aria-label="Get Steel T-Posts on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-39">
+      <img class="ph" width="9" height="16" alt="T-Post Driver" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-39-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-39-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-39-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-39-a.jpg">
+      <div class="body">
+        <div class="tag">Fencing &amp; DIY</div>
+        <h3 class="name">T-Post Driver</h3>
+        <p class="desc">Drives fence posts in without a sledgehammer.</p>
+        <a class="btn" href="https://link.amazon/B06C36KSY" target="_blank" rel="sponsored noopener" aria-label="Get T-Post Driver on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-40">
+      <img class="ph" width="9" height="16" alt="Hog Ring Pliers Kit" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-40-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-40-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-40-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-40-a.jpg">
+      <div class="body">
+        <div class="tag">Fencing &amp; DIY</div>
+        <h3 class="name">Hog Ring Pliers Kit</h3>
+        <p class="desc">Joins wire fencing and mesh quickly.</p>
+        <a class="btn" href="https://link.amazon/B04w49Eib" target="_blank" rel="sponsored noopener" aria-label="Get Hog Ring Pliers Kit on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-59">
+      <img class="ph" width="9" height="16" alt="Exterior Wood Stain (Dark Walnut)" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-59-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-59-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-59-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-59-a.jpg">
+      <div class="body">
+        <div class="tag">Fencing &amp; DIY</div>
+        <h3 class="name">Exterior Wood Stain (Dark Walnut)</h3>
+        <p class="desc">Protects coops, beds and outdoor builds.</p>
+        <a class="btn" href="https://link.amazon/B00zudoXc" target="_blank" rel="sponsored noopener" aria-label="Get Exterior Wood Stain (Dark Walnut) on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-60">
+      <img class="ph" width="9" height="16" alt="Cordless Circular Saw" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-60-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-60-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-60-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-60-a.jpg">
+      <div class="body">
+        <div class="tag">Fencing &amp; DIY</div>
+        <h3 class="name">Cordless Circular Saw</h3>
+        <p class="desc">For coop builds and other homestead projects.</p>
+        <a class="btn" href="https://link.amazon/B04tbH3MX" target="_blank" rel="sponsored noopener" aria-label="Get Cordless Circular Saw on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <div class="section-title" id="off-grid-living" data-category="Off-Grid Living">
+      <h2>Off-Grid Living</h2>
+      <p class="section-intro">Compare your available storage space and sunlight before choosing outdoor equipment for cooking or keeping firewood dry.</p>
+    </div>
+    <article class="card" id="m-56">
+      <img class="ph" width="9" height="16" alt="Solar Oven" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-56-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-56-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-56-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-56-a.jpg">
+      <div class="body">
+        <div class="tag">Off-Grid Living</div>
+        <h3 class="name">Solar Oven</h3>
+        <p class="desc">Cook with sunlight, no fuel needed.</p>
+        <a class="btn" href="https://link.amazon/B06KbYhto" target="_blank" rel="sponsored noopener" aria-label="Get Solar Oven on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+    <article class="card" id="m-57">
+      <img class="ph" width="9" height="16" alt="Firewood Log Rack" loading="lazy" decoding="async" sizes="(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)" srcset="/.netlify/images?url=%2Fimages%2Fm-57-a.jpg&amp;w=360&amp;q=80 360w, /.netlify/images?url=%2Fimages%2Fm-57-a.jpg&amp;w=560&amp;q=80 560w, /.netlify/images?url=%2Fimages%2Fm-57-a.jpg&amp;w=768&amp;q=80 768w" src="images/m-57-a.jpg">
+      <div class="body">
+        <div class="tag">Off-Grid Living</div>
+        <h3 class="name">Firewood Log Rack</h3>
+        <p class="desc">Keeps firewood off the ground and drying.</p>
+        <a class="btn" href="https://link.amazon/B0d7RyEFQ" target="_blank" rel="sponsored noopener" aria-label="Get Firewood Log Rack on Amazon">Get it on Amazon</a>
+      </div>
+    </article>
+  </div>
+  <div class="empty" id="empty" hidden>No products match that search.</div>
+  </main>
 
   <footer>
     As an Amazon Associate, Calaya earns from qualifying purchases.<br>
@@ -76,17 +701,18 @@
 </div>
 
 <script>
-const PRODUCTS = [{"id":"m-01","name":"Automatic Chicken Coop Door","cat":"Coop & Run","desc":"Opens and closes the coop door on its own at dawn and dusk.","aff":"https://link.amazon/B0ddAWNGY"},{"id":"m-02","name":"Automatic Coop Door","cat":"Coop & Run","desc":"A second automatic door option for the pop hole.","aff":"https://link.amazon/B0gCCbsqG"},{"id":"m-03","name":"Insulated Stay-Clean Poultry Feeder/Waterer","cat":"Poultry Feed & Care","desc":"Keeps feed or water clean and off the coop floor.","aff":"https://link.amazon/B0bYZj9y4"},{"id":"m-05","name":"Roll-Away Nesting Boxes","cat":"Coop & Run","desc":"Eggs roll out of reach, so they stay clean and unpecked.","aff":"https://link.amazon/B05oeeHy6"},{"id":"m-06","name":"Predator-Proof Hardware Cloth","cat":"Coop & Run","desc":"Welded mesh for runs, vents and windows that keeps predators out.","aff":"https://link.amazon/B00N7XFuz"},{"id":"m-07","name":"Poultry Electric Netting Kit","cat":"Coop & Run","desc":"Portable electric fencing for free-range areas.","aff":"https://link.amazon/B04fG27r4"},{"id":"m-08","name":"Chick Brooder Heat Plate","cat":"Hatching & Brooding","desc":"A safer alternative to a heat lamp for young chicks.","aff":"https://link.amazon/B04msD9fv"},{"id":"m-09","name":"Chicken Coop Ventilation Fan","cat":"Coop & Run","desc":"Moves hot, damp air out of the coop in summer.","aff":"https://link.amazon/B0i4kTdmq"},{"id":"m-10","name":"Coop Vent Fan","cat":"Coop & Run","desc":"A second fan option for coop airflow.","aff":"https://link.amazon/B00S89KkR"},{"id":"m-11","name":"Hanging Bucket Feeder Kit","cat":"Poultry Feed & Care","desc":"Turn a bucket into a hanging feeder that cuts waste.","aff":"https://link.amazon/B08jPMj1w"},{"id":"m-13","name":"Digital Egg Incubator","cat":"Hatching & Brooding","desc":"Hatch your own chicks with steady temperature control.","aff":"https://link.amazon/B0ayWJ1Xo"},{"id":"m-14","name":"Small-Batch Egg Incubator","cat":"Hatching & Brooding","desc":"Another incubator option for small hatches.","aff":"https://link.amazon/B028oejzK"},{"id":"m-15","name":"Heavy-Duty Pruning Shears","cat":"Garden & Growing","desc":"Clean cuts on stems and small branches.","aff":"https://link.amazon/B0cnRkPeg"},{"id":"m-16","name":"Raised Garden Bed Kit","cat":"Garden & Growing","desc":"A quick way to start growing vegetables in good soil.","aff":"https://link.amazon/B03hgrG69"},{"id":"m-17","name":"Raised Bed Kit","cat":"Garden & Growing","desc":"Another raised bed kit option.","aff":"https://link.amazon/B09zVoeZ2"},{"id":"m-18","name":"Seed Starting Trays","cat":"Garden & Growing","desc":"Start seedlings indoors before the season begins.","aff":"https://link.amazon/B03QRwiwM"},{"id":"m-19","name":"Seedling Trays","cat":"Garden & Growing","desc":"Another tray set for starting seeds.","aff":"https://link.amazon/B05pY1yOh"},{"id":"m-20","name":"Drip Irrigation Kit","cat":"Water & Irrigation","desc":"Waters at the roots and saves water.","aff":"https://link.amazon/B04Dauhcj"},{"id":"m-21","name":"Soil Moisture Meter","cat":"Water & Irrigation","desc":"Know when your plants actually need water.","aff":"https://link.amazon/B0jgH8vFo"},{"id":"m-22","name":"Garden Trellis Netting","cat":"Garden & Growing","desc":"Support for climbing beans, peas and cucumbers.","aff":"https://link.amazon/B01gUbxbl"},{"id":"m-23","name":"Climbing Plant Netting","cat":"Garden & Growing","desc":"Another trellis netting option.","aff":"https://link.amazon/B0bxINX83"},{"id":"m-24","name":"Compost Tumbler","cat":"Composting & Soil","desc":"Turn kitchen and garden scraps into compost.","aff":"https://link.amazon/B08fti0I2"},{"id":"m-25","name":"Garden Hose Timer","cat":"Water & Irrigation","desc":"Waters on a schedule, even when you're away.","aff":"https://link.amazon/B04YITYfW"},{"id":"m-26","name":"Hose Watering Timer","cat":"Water & Irrigation","desc":"Another hose timer option.","aff":"https://link.amazon/B04TzihHu"},{"id":"m-27","name":"Shade Cloth","cat":"Garden & Growing","desc":"Protects plants from harsh afternoon sun.","aff":"https://link.amazon/B088tSR50"},{"id":"m-28","name":"Garden Shade Cloth","cat":"Garden & Growing","desc":"Another shade cloth option.","aff":"https://link.amazon/B04MXzlRI"},{"id":"m-29","name":"DIY Horizontal Nipple Waterer Kit","cat":"Poultry Feed & Care","desc":"Build a clean, drip-free waterer from a bucket or pipe.","aff":"https://link.amazon/B03DlUB3D"},{"id":"m-30","name":"Dried Mealworms","cat":"Poultry Feed & Care","desc":"A protein-rich treat hens love.","aff":"https://link.amazon/B08iLdnr6"},{"id":"m-31","name":"Dried Mealworm Treats","cat":"Poultry Feed & Care","desc":"Another mealworm treat option.","aff":"https://link.amazon/B062Dj65F"},{"id":"m-32","name":"Egg Candler","cat":"Hatching & Brooding","desc":"Check which eggs are developing during incubation.","aff":"https://link.amazon/B0d5AGVjz"},{"id":"m-33","name":"Chicken Run Cover Netting","cat":"Coop & Run","desc":"Covers the run to stop hawks and keep hens in.","aff":"https://link.amazon/B01MWRZPd"},{"id":"m-34","name":"Heated Poultry Waterer Base","cat":"Poultry Feed & Care","desc":"Keeps water from freezing through winter.","aff":"https://link.amazon/B04dwPhKK"},{"id":"m-35","name":"Hemp Coop Bedding","cat":"Coop & Run","desc":"Absorbent, low-dust bedding for the coop floor.","aff":"https://link.amazon/B09Kw6gSA"},{"id":"m-36","name":"Poultry Wound Care Spray","cat":"Poultry Feed & Care","desc":"Keep on hand for pecks and scrapes.","aff":"https://link.amazon/B00XrIhy8"},{"id":"m-37","name":"Slow-Feed Hay Net","cat":"Livestock & Beekeeping","desc":"Cuts hay waste for goats and other livestock.","aff":"https://link.amazon/B0aInH8GX"},{"id":"m-38","name":"Steel T-Posts","cat":"Fencing & DIY","desc":"The backbone of most homestead fencing.","aff":"https://link.amazon/B07pslFOG"},{"id":"m-39","name":"T-Post Driver","cat":"Fencing & DIY","desc":"Drives fence posts in without a sledgehammer.","aff":"https://link.amazon/B06C36KSY"},{"id":"m-40","name":"Hog Ring Pliers Kit","cat":"Fencing & DIY","desc":"Joins wire fencing and mesh quickly.","aff":"https://link.amazon/B04w49Eib"},{"id":"m-41","name":"Potato Grow Bags","cat":"Garden & Growing","desc":"Grow potatoes in small spaces with easy harvest.","aff":"https://link.amazon/B0e3zuNS9"},{"id":"m-42","name":"Worm Composting Bin","cat":"Composting & Soil","desc":"Make rich worm castings from food scraps.","aff":"https://link.amazon/B04vpPYTr"},{"id":"m-43","name":"Worm Bin","cat":"Composting & Soil","desc":"Another worm bin option.","aff":"https://link.amazon/B08xH8Rxt"},{"id":"m-44","name":"Compost Thermometer","cat":"Composting & Soil","desc":"Check that your pile is hot enough to break down.","aff":"https://link.amazon/B0cbt9jdE"},{"id":"m-45","name":"Bypass Loppers","cat":"Garden & Growing","desc":"Long handles for thicker branches.","aff":"https://link.amazon/B02DaSkXO"},{"id":"m-46","name":"Vertical Wall Planter","cat":"Garden & Growing","desc":"Grow herbs on a wall or fence.","aff":"https://link.amazon/B01LZNjXI"},{"id":"m-47","name":"Mushroom Grow Kit","cat":"Garden & Growing","desc":"An easy start to growing your own mushrooms.","aff":"https://link.amazon/B07IYrISm"},{"id":"m-48","name":"Garden Arch Trellis","cat":"Garden & Growing","desc":"A sturdy arch for vines and climbing plants.","aff":"https://link.amazon/B0eNTEbzl"},{"id":"m-49","name":"Soaker Hose","cat":"Water & Irrigation","desc":"Slow, even watering along garden rows.","aff":"https://link.amazon/B0bPDakew"},{"id":"m-50","name":"Seedling Heat Mat","cat":"Garden & Growing","desc":"Gentle bottom heat for faster germination.","aff":"https://link.amazon/B0b99ulfx"},{"id":"m-51","name":"Garden Dump Cart","cat":"Garden & Growing","desc":"Haul soil, mulch and feed around the yard.","aff":"https://link.amazon/B0hDJ4pkH"},{"id":"m-52","name":"Heavy-Load Garden Dump Cart","cat":"Garden & Growing","desc":"Another cart option for heavy loads.","aff":"https://link.amazon/B0hXuZJ1r"},{"id":"m-53","name":"Bedding and Manure Fork","cat":"Coop & Run","desc":"For mucking out old bedding.","aff":"https://link.amazon/B0hxDTiaJ"},{"id":"m-54","name":"Rain Barrel (50 gal)","cat":"Water & Irrigation","desc":"Collect rainwater for the garden.","aff":"https://link.amazon/B01FhGNXj"},{"id":"m-55","name":"Rain Chain","cat":"Water & Irrigation","desc":"Guides roof water down to a barrel or bed.","aff":"https://link.amazon/B05AuP6z2"},{"id":"m-56","name":"Solar Oven","cat":"Off-Grid Living","desc":"Cook with sunlight, no fuel needed.","aff":"https://link.amazon/B06KbYhto"},{"id":"m-57","name":"Firewood Log Rack","cat":"Off-Grid Living","desc":"Keeps firewood off the ground and drying.","aff":"https://link.amazon/B0d7RyEFQ"},{"id":"m-58","name":"Flow Hive","cat":"Livestock & Beekeeping","desc":"A beehive designed for easier honey harvesting.","aff":"https://link.amazon/B0dnEhZl9"},{"id":"m-59","name":"Exterior Wood Stain (Dark Walnut)","cat":"Fencing & DIY","desc":"Protects coops, beds and outdoor builds.","aff":"https://link.amazon/B00zudoXc"},{"id":"m-60","name":"Cordless Circular Saw","cat":"Fencing & DIY","desc":"For coop builds and other homestead projects.","aff":"https://link.amazon/B04tbH3MX"},{"id":"m-61","name":"Coop Poop Board Liner and Scoop","cat":"Coop & Run","desc":"Makes daily coop clean-up quick.","aff":"https://link.amazon/B0bzgEwP1"},{"id":"m-62","name":"Wooden Chicken Roosting Bars","cat":"Coop & Run","desc":"Easy-to-assemble perches for 10 to 12 chickens.","aff":"https://link.amazon/B0b6T4Rj6"},{"id":"m-63","name":"Hanging Chicken Feeder and Waterer Set","cat":"Poultry Feed & Care","desc":"A large hanging feeder and waterer pair for a growing flock.","aff":"https://link.amazon/B0aETKXOq"},{"id":"m-64","name":"Chicken Harness","cat":"Poultry Feed & Care","desc":"Adjustable harness for supervised outings.","aff":"https://link.amazon/B05qCvST0"}];
-const IMAGES = {"m-01": ["images/m-01.jpg", "images/m-01-b.jpg", "images/m-01-c.jpg", "images/m-01-d.jpg"], "m-02": ["images/m-02.jpg", "images/m-02-b.jpg", "images/m-02-c.jpg", "images/m-02-d.jpg"], "m-03": ["images/m-03.jpg", "images/m-03-b.jpg", "images/m-03-c.jpg", "images/m-03-d.jpg"], "m-05": ["images/m-05.jpg", "images/m-05-b.jpg", "images/m-05-c.jpg", "images/m-05-d.jpg"], "m-06": ["images/m-06.jpg", "images/m-06-b.jpg", "images/m-06-c.jpg", "images/m-06-d.jpg"], "m-53": ["images/m-53-a.jpg"], "m-45": ["images/m-45-a.jpg"], "m-64": ["images/m-64-a.jpg"], "m-61": ["images/m-61-a.jpg"], "m-44": ["images/m-44-a.jpg"], "m-60": ["images/m-60-a.jpg"], "m-59": ["images/m-59-a.jpg"], "m-57": ["images/m-57-a.jpg"], "m-58": ["images/m-58-a.jpg"], "m-48": ["images/m-48-a.jpg"], "m-51": ["images/m-51-a.jpg"], "m-52": ["images/m-52-a.jpg"], "m-40": ["images/m-40-a.jpg"], "m-63": ["images/m-63-a.jpg"], "m-47": ["images/m-47-a.jpg"], "m-62": ["images/m-62-a.jpg"], "m-41": ["images/m-41-a.jpg"], "m-54": ["images/m-54-a.jpg"], "m-55": ["images/m-55-a.jpg"], "m-50": ["images/m-50-a.jpg"], "m-49": ["images/m-49-a.jpg"], "m-56": ["images/m-56-a.jpg"], "m-38": ["images/m-38-a.jpg"], "m-39": ["images/m-39-a.jpg"], "m-46": ["images/m-46-a.jpg"], "m-42": ["images/m-42-a.jpg"], "m-07": ["images/m-07-a.jpg"], "m-08": ["images/m-08-a.jpg"], "m-09": ["images/m-09-a.jpg"], "m-10": ["images/m-10-a.jpg"], "m-11": ["images/m-11-a.jpg"], "m-13": ["images/m-13-a.jpg"], "m-14": ["images/m-14-a.jpg"], "m-15": ["images/m-15-a.jpg"], "m-16": ["images/m-16-a.jpg"], "m-17": ["images/m-17-a.jpg"], "m-18": ["images/m-18-a.jpg"], "m-19": ["images/m-19-a.jpg"], "m-20": ["images/m-20-a.jpg"], "m-21": ["images/m-21-a.jpg"], "m-22": ["images/m-22-a.jpg"], "m-23": ["images/m-23-a.jpg"], "m-24": ["images/m-24-a.jpg"], "m-25": ["images/m-25-a.jpg"], "m-26": ["images/m-26-a.jpg"], "m-27": ["images/m-27-a.jpg"], "m-28": ["images/m-28-a.jpg"], "m-29": ["images/m-29-a.jpg"], "m-30": ["images/m-30-a.jpg"], "m-31": ["images/m-31-a.jpg"], "m-32": ["images/m-32-a.jpg"], "m-33": ["images/m-33-a.jpg"], "m-34": ["images/m-34-a.jpg"], "m-35": ["images/m-35-a.jpg"], "m-36": ["images/m-36-a.jpg"], "m-37": ["images/m-37-a.jpg"], "m-43": ["images/m-43-a.jpg"]};
-const CATS = ["All","Coop & Run","Poultry Feed & Care","Hatching & Brooding","Garden & Growing","Water & Irrigation","Composting & Soil","Livestock & Beekeeping","Fencing & DIY","Off-Grid Living"];
-let active = "All";
-let query = "";
-
-function esc(s){return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-
-// Match the grid's 230px minimum, 18px gaps, and 1200px wrapper.
 const photoSizes = '(min-width: 1200px) 275px, (min-width: 1014px) calc(25vw - 25.5px), (min-width: 766px) calc((100vw - 82px) / 3), (min-width: 518px) calc(50vw - 31px), calc(100vw - 42px)';
 const grid = document.getElementById('grid');
+const nav = document.getElementById('cats');
+const links = Array.from(nav.querySelectorAll('a[data-cat]'));
+const cards = Array.from(grid.querySelectorAll('article.card')).map(el => ({
+  el,
+  cat: el.querySelector('.tag').textContent,
+  terms: ['.name','.desc','.tag'].map(s => el.querySelector(s).textContent).join(' ').toLowerCase()
+}));
+const headings = Array.from(grid.querySelectorAll('[data-category]'));
+let active = 'All';
+let query = '';
 
 function photoSources(path) {
   const source = encodeURIComponent('/' + path);
@@ -94,62 +720,50 @@ function photoSources(path) {
     `/.netlify/images?url=${source}&w=${w}&q=80 ${w}w`).join(', ');
 }
 
-function photoMarkup(product, position, columns) {
-  const files = IMAGES[product.id];
-  if (!files?.length) return '<div class="art">Product photo</div>';
-  const src = files[0];
-  const gallery = files.length > 1 ? `data-imgs="${esc(files.join(','))}" data-i="0" title="Tap for more photos"` : '';
-  const priority = position === 0 ? 'fetchpriority="high"' : '';
-  return `<img class="ph" width="9" height="16" alt="${esc(product.name)}"
-    loading="${position < columns ? 'eager' : 'lazy'}" ${priority} decoding="async"
-    sizes="${photoSizes}" srcset="${esc(photoSources(src))}" src="${esc(src)}" ${gallery}>`;
-}
-
-// Keep originals available if a transformation fails or a static preview lacks the CDN.
-grid.addEventListener('error', event => {
-  const img = event.target;
-  if (img.matches('img.ph[srcset]')) img.removeAttribute('srcset');
-}, true);
-
-function renderCats(){
-  const box = document.getElementById("cats");
-  box.innerHTML = CATS.map(c =>
-    `<button class="pill ${c===active?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
-  box.querySelectorAll("button").forEach(b => b.onclick = () => { active = b.dataset.cat; render(); });
-}
-
 function render(){
-  renderCats();
   const q = query.trim().toLowerCase();
-  const list = PRODUCTS.filter(p =>
-    (active === "All" || p.cat === active) &&
-    (!q || (p.name + " " + p.desc + " " + p.cat).toLowerCase().includes(q)));
-  document.getElementById("count").textContent = list.length + (list.length === 1 ? " product" : " products");
-  document.getElementById("empty").style.display = list.length ? "none" : "block";
-  const columns = Math.max(1, Math.floor((grid.clientWidth + 18) / 248));
-  let photoIndex = 0;
-  const card = p => `
-    <div class="card">
-      ${photoMarkup(p, photoIndex++, columns)}
-      <div class="body">
-        <div class="tag">${esc(p.cat)}</div>
-        <div class="name">${esc(p.name)}</div>
-        <div class="desc">${esc(p.desc || p.name)}</div>
-        <a class="btn" href="${esc(p.aff)}" target="_blank" rel="sponsored noopener">Get it on Amazon</a>
-      </div>
-    </div>`;
-  grid.innerHTML = active === "All" ? CATS.slice(1).map(cat => { const section = list.filter(p => p.cat === cat); return section.length ? `<h2 class="section-title">${esc(cat)}</h2>` + section.map(card).join("") : ""; }).join("") : list.map(card).join("");
+  const visibleCats = new Set();
+  let count = 0;
+  for (const card of cards) {
+    const show = (active === 'All' || card.cat === active) && (!q || card.terms.includes(q));
+    card.el.hidden = !show;
+    if (show) { count++; visibleCats.add(card.cat); }
+  }
+  for (const heading of headings) heading.hidden = !visibleCats.has(heading.dataset.category);
+  for (const link of links) {
+    const selected = link.dataset.cat === active;
+    link.classList.toggle('on', selected);
+    if (selected) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+  document.getElementById('count').textContent = count + (count === 1 ? ' product' : ' products');
+  document.getElementById('empty').hidden = count !== 0;
 }
 
-grid.addEventListener("click", e => {
-  const im = e.target.closest("img.ph[data-imgs]"); if (!im) return;
-  const a = im.dataset.imgs.split(","); const i = (Number(im.dataset.i) + 1) % a.length;
+nav.addEventListener('click', e => {
+  const link = e.target.closest('a[data-cat]');
+  if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  active = link.dataset.cat;
+  render();
+});
+
+function nextPhoto(im) {
+  const a = im.dataset.imgs.split(',');
+  const i = (Number(im.dataset.i) + 1) % a.length;
   im.dataset.i = i;
   im.srcset = photoSources(a[i]);
   im.src = a[i];
+}
+grid.addEventListener('click', e => {
+  const im = e.target.closest('img.ph[data-imgs]');
+  if (im) nextPhoto(im);
 });
-document.getElementById("q").addEventListener("input", e => { query = e.target.value; render(); });
-render();
+grid.addEventListener('keydown', e => {
+  const im = e.target.closest('img.ph[data-imgs]');
+  if (im && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nextPhoto(im); }
+});
+document.getElementById('q').addEventListener('input', e => { query = e.target.value; render(); });
 </script>
 </body>
 </html>
