@@ -47,7 +47,7 @@
   .count{text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px}
   .section-title{grid-column:1/-1;margin:20px 0 0;font-size:21px;border-bottom:1px solid var(--line);padding-bottom:8px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .card{content-visibility:auto;contain-intrinsic-size:auto 560px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
   .art{height:150px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);background:#EEF2EA}
   .card img.ph[data-imgs]{cursor:pointer}
   .card img{width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;display:block;background:#EEF2EA}
@@ -89,8 +89,10 @@
   </nav>
   <main>
   <div class="hero">
-    <h1>Calaya Picks</h1>
-    <p>Products we use and recommend for backyard chickens, gardens and homesteading.</p>
+    <h1>Calaya Picks for the Coop &amp; Garden</h1>
+    <p>Find chicken coop supplies, garden tools and homestead equipment by category or name.</p>
+    <p>Planning a coop? <a style="color:var(--accent)" href="https://calaya-website.vercel.app/guides/chicken-roost-space">Measure roost space</a> or <a style="color:var(--accent)" href="https://calaya-website.vercel.app/guides/dry-winter-coop">troubleshoot wet bedding</a>.</p>
+    <p><small>As an Amazon Associate, Calaya earns from qualifying purchases.</small></p>
   </div>
 
   <div class="controls"><input type="search" id="q" aria-label="Search products" placeholder="Search products"></div>
@@ -106,7 +108,7 @@
         <div class="tag">Coop &amp; Run</div>
         <h3 class="name">Automatic Chicken Coop Door</h3>
         <p class="desc">Opens and closes the coop door on its own at dawn and dusk.</p>
-        <a class="btn" href="https://link.amazon/B0ddAWNGY" target="_blank" rel="sponsored noopener" aria-label="Get Automatic Chicken Coop Door on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0ddAWNGY" target="_blank" rel="sponsored noopener" aria-label="View Automatic Chicken Coop Door on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-02">
@@ -115,7 +117,7 @@
         <div class="tag">Coop &amp; Run</div>
         <h3 class="name">Automatic Coop Door</h3>
         <p class="desc">A second automatic door option for the pop hole.</p>
-        <a class="btn" href="https://link.amazon/B0gCCbsqG" target="_blank" rel="sponsored noopener" aria-label="Get Automatic Coop Door on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0gCCbsqG" target="_blank" rel="sponsored noopener" aria-label="View Automatic Coop Door on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-05">
@@ -124,7 +126,7 @@
         <div class="tag">Coop &amp; Run</div>
         <h3 class="name">Roll-Away Nesting Boxes</h3>
         <p class="desc">Eggs roll out of reach, so they stay clean and unpecked.</p>
-        <a class="btn" href="https://link.amazon/B05oeeHy6" target="_blank" rel="sponsored noopener" aria-label="Get Roll-Away Nesting Boxes on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B05oeeHy6" target="_blank" rel="sponsored noopener" aria-label="View Roll-Away Nesting Boxes on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-06">
@@ -133,7 +135,7 @@
         <div class="tag">Coop &amp; Run</div>
         <h3 class="name">Predator-Proof Hardware Cloth</h3>
         <p class="desc">Welded mesh for runs, vents and windows that keeps predators out.</p>
-        <a class="btn" href="https://link.amazon/B00N7XFuz" target="_blank" rel="sponsored noopener" aria-label="Get Predator-Proof Hardware Cloth on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B00N7XFuz" target="_blank" rel="sponsored noopener" aria-label="View Predator-Proof Hardware Cloth on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-07">
@@ -142,7 +144,7 @@
         <div class="tag">Coop &amp; Run</div>
         <h3 class="name">Poultry Electric Netting Kit</h3>
         <p class="desc">Portable electric fencing for free-range areas.</p>
-        <a class="btn" href="https://link.amazon/B04fG27r4" target="_blank" rel="sponsored noopener" aria-label="Get Poultry Electric Netting Kit on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B04fG27r4" target="_blank" rel="sponsored noopener" aria-label="View Poultry Electric Netting Kit on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-09">
@@ -151,7 +153,7 @@
         <div class="tag">Coop &amp; Run</div>
         <h3 class="name">Chicken Coop Ventilation Fan</h3>
         <p class="desc">Moves hot, damp air out of the coop in summer.</p>
-        <a class="btn" href="https://link.amazon/B0i4kTdmq" target="_blank" rel="sponsored noopener" aria-label="Get Chicken Coop Ventilation Fan on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0i4kTdmq" target="_blank" rel="sponsored noopener" aria-label="View Chicken Coop Ventilation Fan on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-10">
@@ -160,7 +162,7 @@
         <div class="tag">Coop &amp; Run</div>
         <h3 class="name">Coop Vent Fan</h3>
         <p class="desc">A second fan option for coop airflow.</p>
-        <a class="btn" href="https://link.amazon/B00S89KkR" target="_blank" rel="sponsored noopener" aria-label="Get Coop Vent Fan on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B00S89KkR" target="_blank" rel="sponsored noopener" aria-label="View Coop Vent Fan on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-33">
@@ -169,7 +171,7 @@
         <div class="tag">Coop &amp; Run</div>
         <h3 class="name">Chicken Run Cover Netting</h3>
         <p class="desc">Covers the run to stop hawks and keep hens in.</p>
-        <a class="btn" href="https://link.amazon/B01MWRZPd" target="_blank" rel="sponsored noopener" aria-label="Get Chicken Run Cover Netting on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B01MWRZPd" target="_blank" rel="sponsored noopener" aria-label="View Chicken Run Cover Netting on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-35">
@@ -178,7 +180,7 @@
         <div class="tag">Coop &amp; Run</div>
         <h3 class="name">Hemp Coop Bedding</h3>
         <p class="desc">Absorbent, low-dust bedding for the coop floor.</p>
-        <a class="btn" href="https://link.amazon/B09Kw6gSA" target="_blank" rel="sponsored noopener" aria-label="Get Hemp Coop Bedding on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B09Kw6gSA" target="_blank" rel="sponsored noopener" aria-label="View Hemp Coop Bedding on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-53">
@@ -187,7 +189,7 @@
         <div class="tag">Coop &amp; Run</div>
         <h3 class="name">Bedding and Manure Fork</h3>
         <p class="desc">For mucking out old bedding.</p>
-        <a class="btn" href="https://link.amazon/B0hxDTiaJ" target="_blank" rel="sponsored noopener" aria-label="Get Bedding and Manure Fork on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0hxDTiaJ" target="_blank" rel="sponsored noopener" aria-label="View Bedding and Manure Fork on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-61">
@@ -196,7 +198,7 @@
         <div class="tag">Coop &amp; Run</div>
         <h3 class="name">Coop Poop Board Liner and Scoop</h3>
         <p class="desc">Makes daily coop clean-up quick.</p>
-        <a class="btn" href="https://link.amazon/B0bzgEwP1" target="_blank" rel="sponsored noopener" aria-label="Get Coop Poop Board Liner and Scoop on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0bzgEwP1" target="_blank" rel="sponsored noopener" aria-label="View Coop Poop Board Liner and Scoop on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-62">
@@ -205,7 +207,7 @@
         <div class="tag">Coop &amp; Run</div>
         <h3 class="name">Wooden Chicken Roosting Bars</h3>
         <p class="desc">Easy-to-assemble perches for 10 to 12 chickens.</p>
-        <a class="btn" href="https://link.amazon/B0b6T4Rj6" target="_blank" rel="sponsored noopener" aria-label="Get Wooden Chicken Roosting Bars on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0b6T4Rj6" target="_blank" rel="sponsored noopener" aria-label="View Wooden Chicken Roosting Bars on Amazon">View on Amazon</a>
       </div>
     </article>
     <div class="section-title" id="poultry-feed-care" data-category="Poultry Feed &amp; Care">
@@ -218,7 +220,7 @@
         <div class="tag">Poultry Feed &amp; Care</div>
         <h3 class="name">Insulated Stay-Clean Poultry Feeder/Waterer</h3>
         <p class="desc">Keeps feed or water clean and off the coop floor.</p>
-        <a class="btn" href="https://link.amazon/B0bYZj9y4" target="_blank" rel="sponsored noopener" aria-label="Get Insulated Stay-Clean Poultry Feeder/Waterer on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0bYZj9y4" target="_blank" rel="sponsored noopener" aria-label="View Insulated Stay-Clean Poultry Feeder/Waterer on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-11">
@@ -227,7 +229,7 @@
         <div class="tag">Poultry Feed &amp; Care</div>
         <h3 class="name">Hanging Bucket Feeder Kit</h3>
         <p class="desc">Turn a bucket into a hanging feeder that cuts waste.</p>
-        <a class="btn" href="https://link.amazon/B08jPMj1w" target="_blank" rel="sponsored noopener" aria-label="Get Hanging Bucket Feeder Kit on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B08jPMj1w" target="_blank" rel="sponsored noopener" aria-label="View Hanging Bucket Feeder Kit on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-29">
@@ -236,7 +238,7 @@
         <div class="tag">Poultry Feed &amp; Care</div>
         <h3 class="name">DIY Horizontal Nipple Waterer Kit</h3>
         <p class="desc">Build a clean, drip-free waterer from a bucket or pipe.</p>
-        <a class="btn" href="https://link.amazon/B03DlUB3D" target="_blank" rel="sponsored noopener" aria-label="Get DIY Horizontal Nipple Waterer Kit on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B03DlUB3D" target="_blank" rel="sponsored noopener" aria-label="View DIY Horizontal Nipple Waterer Kit on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-30">
@@ -245,7 +247,7 @@
         <div class="tag">Poultry Feed &amp; Care</div>
         <h3 class="name">Dried Mealworms</h3>
         <p class="desc">A protein-rich treat hens love.</p>
-        <a class="btn" href="https://link.amazon/B08iLdnr6" target="_blank" rel="sponsored noopener" aria-label="Get Dried Mealworms on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B08iLdnr6" target="_blank" rel="sponsored noopener" aria-label="View Dried Mealworms on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-31">
@@ -254,7 +256,7 @@
         <div class="tag">Poultry Feed &amp; Care</div>
         <h3 class="name">Dried Mealworm Treats</h3>
         <p class="desc">Another mealworm treat option.</p>
-        <a class="btn" href="https://link.amazon/B062Dj65F" target="_blank" rel="sponsored noopener" aria-label="Get Dried Mealworm Treats on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B062Dj65F" target="_blank" rel="sponsored noopener" aria-label="View Dried Mealworm Treats on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-34">
@@ -263,7 +265,7 @@
         <div class="tag">Poultry Feed &amp; Care</div>
         <h3 class="name">Heated Poultry Waterer Base</h3>
         <p class="desc">Keeps water from freezing through winter.</p>
-        <a class="btn" href="https://link.amazon/B04dwPhKK" target="_blank" rel="sponsored noopener" aria-label="Get Heated Poultry Waterer Base on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B04dwPhKK" target="_blank" rel="sponsored noopener" aria-label="View Heated Poultry Waterer Base on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-36">
@@ -272,7 +274,7 @@
         <div class="tag">Poultry Feed &amp; Care</div>
         <h3 class="name">Poultry Wound Care Spray</h3>
         <p class="desc">Keep on hand for pecks and scrapes.</p>
-        <a class="btn" href="https://link.amazon/B00XrIhy8" target="_blank" rel="sponsored noopener" aria-label="Get Poultry Wound Care Spray on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B00XrIhy8" target="_blank" rel="sponsored noopener" aria-label="View Poultry Wound Care Spray on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-63">
@@ -281,7 +283,7 @@
         <div class="tag">Poultry Feed &amp; Care</div>
         <h3 class="name">Hanging Chicken Feeder and Waterer Set</h3>
         <p class="desc">A large hanging feeder and waterer pair for a growing flock.</p>
-        <a class="btn" href="https://link.amazon/B0aETKXOq" target="_blank" rel="sponsored noopener" aria-label="Get Hanging Chicken Feeder and Waterer Set on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0aETKXOq" target="_blank" rel="sponsored noopener" aria-label="View Hanging Chicken Feeder and Waterer Set on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-64">
@@ -290,7 +292,7 @@
         <div class="tag">Poultry Feed &amp; Care</div>
         <h3 class="name">Chicken Harness</h3>
         <p class="desc">Adjustable harness for supervised outings.</p>
-        <a class="btn" href="https://link.amazon/B05qCvST0" target="_blank" rel="sponsored noopener" aria-label="Get Chicken Harness on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B05qCvST0" target="_blank" rel="sponsored noopener" aria-label="View Chicken Harness on Amazon">View on Amazon</a>
       </div>
     </article>
     <div class="section-title" id="hatching-brooding" data-category="Hatching &amp; Brooding">
@@ -303,7 +305,7 @@
         <div class="tag">Hatching &amp; Brooding</div>
         <h3 class="name">Chick Brooder Heat Plate</h3>
         <p class="desc">A safer alternative to a heat lamp for young chicks.</p>
-        <a class="btn" href="https://link.amazon/B04msD9fv" target="_blank" rel="sponsored noopener" aria-label="Get Chick Brooder Heat Plate on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B04msD9fv" target="_blank" rel="sponsored noopener" aria-label="View Chick Brooder Heat Plate on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-13">
@@ -312,7 +314,7 @@
         <div class="tag">Hatching &amp; Brooding</div>
         <h3 class="name">Digital Egg Incubator</h3>
         <p class="desc">Hatch your own chicks with steady temperature control.</p>
-        <a class="btn" href="https://link.amazon/B0ayWJ1Xo" target="_blank" rel="sponsored noopener" aria-label="Get Digital Egg Incubator on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0ayWJ1Xo" target="_blank" rel="sponsored noopener" aria-label="View Digital Egg Incubator on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-14">
@@ -321,7 +323,7 @@
         <div class="tag">Hatching &amp; Brooding</div>
         <h3 class="name">Small-Batch Egg Incubator</h3>
         <p class="desc">Another incubator option for small hatches.</p>
-        <a class="btn" href="https://link.amazon/B028oejzK" target="_blank" rel="sponsored noopener" aria-label="Get Small-Batch Egg Incubator on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B028oejzK" target="_blank" rel="sponsored noopener" aria-label="View Small-Batch Egg Incubator on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-32">
@@ -330,7 +332,7 @@
         <div class="tag">Hatching &amp; Brooding</div>
         <h3 class="name">Egg Candler</h3>
         <p class="desc">Check which eggs are developing during incubation.</p>
-        <a class="btn" href="https://link.amazon/B0d5AGVjz" target="_blank" rel="sponsored noopener" aria-label="Get Egg Candler on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0d5AGVjz" target="_blank" rel="sponsored noopener" aria-label="View Egg Candler on Amazon">View on Amazon</a>
       </div>
     </article>
     <div class="section-title" id="garden-growing" data-category="Garden &amp; Growing">
@@ -343,7 +345,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Heavy-Duty Pruning Shears</h3>
         <p class="desc">Clean cuts on stems and small branches.</p>
-        <a class="btn" href="https://link.amazon/B0cnRkPeg" target="_blank" rel="sponsored noopener" aria-label="Get Heavy-Duty Pruning Shears on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0cnRkPeg" target="_blank" rel="sponsored noopener" aria-label="View Heavy-Duty Pruning Shears on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-16">
@@ -352,7 +354,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Raised Garden Bed Kit</h3>
         <p class="desc">A quick way to start growing vegetables in good soil.</p>
-        <a class="btn" href="https://link.amazon/B03hgrG69" target="_blank" rel="sponsored noopener" aria-label="Get Raised Garden Bed Kit on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B03hgrG69" target="_blank" rel="sponsored noopener" aria-label="View Raised Garden Bed Kit on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-17">
@@ -361,7 +363,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Raised Bed Kit</h3>
         <p class="desc">Another raised bed kit option.</p>
-        <a class="btn" href="https://link.amazon/B09zVoeZ2" target="_blank" rel="sponsored noopener" aria-label="Get Raised Bed Kit on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B09zVoeZ2" target="_blank" rel="sponsored noopener" aria-label="View Raised Bed Kit on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-18">
@@ -370,7 +372,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Seed Starting Trays</h3>
         <p class="desc">Start seedlings indoors before the season begins.</p>
-        <a class="btn" href="https://link.amazon/B03QRwiwM" target="_blank" rel="sponsored noopener" aria-label="Get Seed Starting Trays on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B03QRwiwM" target="_blank" rel="sponsored noopener" aria-label="View Seed Starting Trays on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-19">
@@ -379,7 +381,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Seedling Trays</h3>
         <p class="desc">Another tray set for starting seeds.</p>
-        <a class="btn" href="https://link.amazon/B05pY1yOh" target="_blank" rel="sponsored noopener" aria-label="Get Seedling Trays on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B05pY1yOh" target="_blank" rel="sponsored noopener" aria-label="View Seedling Trays on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-22">
@@ -388,7 +390,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Garden Trellis Netting</h3>
         <p class="desc">Support for climbing beans, peas and cucumbers.</p>
-        <a class="btn" href="https://link.amazon/B01gUbxbl" target="_blank" rel="sponsored noopener" aria-label="Get Garden Trellis Netting on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B01gUbxbl" target="_blank" rel="sponsored noopener" aria-label="View Garden Trellis Netting on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-23">
@@ -397,7 +399,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Climbing Plant Netting</h3>
         <p class="desc">Another trellis netting option.</p>
-        <a class="btn" href="https://link.amazon/B0bxINX83" target="_blank" rel="sponsored noopener" aria-label="Get Climbing Plant Netting on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0bxINX83" target="_blank" rel="sponsored noopener" aria-label="View Climbing Plant Netting on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-27">
@@ -406,7 +408,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Shade Cloth</h3>
         <p class="desc">Protects plants from harsh afternoon sun.</p>
-        <a class="btn" href="https://link.amazon/B088tSR50" target="_blank" rel="sponsored noopener" aria-label="Get Shade Cloth on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B088tSR50" target="_blank" rel="sponsored noopener" aria-label="View Shade Cloth on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-28">
@@ -415,7 +417,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Garden Shade Cloth</h3>
         <p class="desc">Another shade cloth option.</p>
-        <a class="btn" href="https://link.amazon/B04MXzlRI" target="_blank" rel="sponsored noopener" aria-label="Get Garden Shade Cloth on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B04MXzlRI" target="_blank" rel="sponsored noopener" aria-label="View Garden Shade Cloth on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-41">
@@ -424,7 +426,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Potato Grow Bags</h3>
         <p class="desc">Grow potatoes in small spaces with easy harvest.</p>
-        <a class="btn" href="https://link.amazon/B0e3zuNS9" target="_blank" rel="sponsored noopener" aria-label="Get Potato Grow Bags on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0e3zuNS9" target="_blank" rel="sponsored noopener" aria-label="View Potato Grow Bags on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-45">
@@ -433,7 +435,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Bypass Loppers</h3>
         <p class="desc">Long handles for thicker branches.</p>
-        <a class="btn" href="https://link.amazon/B02DaSkXO" target="_blank" rel="sponsored noopener" aria-label="Get Bypass Loppers on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B02DaSkXO" target="_blank" rel="sponsored noopener" aria-label="View Bypass Loppers on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-46">
@@ -442,7 +444,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Vertical Wall Planter</h3>
         <p class="desc">Grow herbs on a wall or fence.</p>
-        <a class="btn" href="https://link.amazon/B01LZNjXI" target="_blank" rel="sponsored noopener" aria-label="Get Vertical Wall Planter on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B01LZNjXI" target="_blank" rel="sponsored noopener" aria-label="View Vertical Wall Planter on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-47">
@@ -451,7 +453,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Mushroom Grow Kit</h3>
         <p class="desc">An easy start to growing your own mushrooms.</p>
-        <a class="btn" href="https://link.amazon/B07IYrISm" target="_blank" rel="sponsored noopener" aria-label="Get Mushroom Grow Kit on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B07IYrISm" target="_blank" rel="sponsored noopener" aria-label="View Mushroom Grow Kit on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-48">
@@ -460,7 +462,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Garden Arch Trellis</h3>
         <p class="desc">A sturdy arch for vines and climbing plants.</p>
-        <a class="btn" href="https://link.amazon/B0eNTEbzl" target="_blank" rel="sponsored noopener" aria-label="Get Garden Arch Trellis on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0eNTEbzl" target="_blank" rel="sponsored noopener" aria-label="View Garden Arch Trellis on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-50">
@@ -469,7 +471,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Seedling Heat Mat</h3>
         <p class="desc">Gentle bottom heat for faster germination.</p>
-        <a class="btn" href="https://link.amazon/B0b99ulfx" target="_blank" rel="sponsored noopener" aria-label="Get Seedling Heat Mat on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0b99ulfx" target="_blank" rel="sponsored noopener" aria-label="View Seedling Heat Mat on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-51">
@@ -478,7 +480,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Garden Dump Cart</h3>
         <p class="desc">Haul soil, mulch and feed around the yard.</p>
-        <a class="btn" href="https://link.amazon/B0hDJ4pkH" target="_blank" rel="sponsored noopener" aria-label="Get Garden Dump Cart on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0hDJ4pkH" target="_blank" rel="sponsored noopener" aria-label="View Garden Dump Cart on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-52">
@@ -487,7 +489,7 @@
         <div class="tag">Garden &amp; Growing</div>
         <h3 class="name">Heavy-Load Garden Dump Cart</h3>
         <p class="desc">Another cart option for heavy loads.</p>
-        <a class="btn" href="https://link.amazon/B0hXuZJ1r" target="_blank" rel="sponsored noopener" aria-label="Get Heavy-Load Garden Dump Cart on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0hXuZJ1r" target="_blank" rel="sponsored noopener" aria-label="View Heavy-Load Garden Dump Cart on Amazon">View on Amazon</a>
       </div>
     </article>
     <div class="section-title" id="water-irrigation" data-category="Water &amp; Irrigation">
@@ -500,7 +502,7 @@
         <div class="tag">Water &amp; Irrigation</div>
         <h3 class="name">Drip Irrigation Kit</h3>
         <p class="desc">Waters at the roots and saves water.</p>
-        <a class="btn" href="https://link.amazon/B04Dauhcj" target="_blank" rel="sponsored noopener" aria-label="Get Drip Irrigation Kit on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B04Dauhcj" target="_blank" rel="sponsored noopener" aria-label="View Drip Irrigation Kit on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-21">
@@ -509,7 +511,7 @@
         <div class="tag">Water &amp; Irrigation</div>
         <h3 class="name">Soil Moisture Meter</h3>
         <p class="desc">Know when your plants actually need water.</p>
-        <a class="btn" href="https://link.amazon/B0jgH8vFo" target="_blank" rel="sponsored noopener" aria-label="Get Soil Moisture Meter on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0jgH8vFo" target="_blank" rel="sponsored noopener" aria-label="View Soil Moisture Meter on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-25">
@@ -518,7 +520,7 @@
         <div class="tag">Water &amp; Irrigation</div>
         <h3 class="name">Garden Hose Timer</h3>
         <p class="desc">Waters on a schedule, even when you&#39;re away.</p>
-        <a class="btn" href="https://link.amazon/B04YITYfW" target="_blank" rel="sponsored noopener" aria-label="Get Garden Hose Timer on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B04YITYfW" target="_blank" rel="sponsored noopener" aria-label="View Garden Hose Timer on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-26">
@@ -527,7 +529,7 @@
         <div class="tag">Water &amp; Irrigation</div>
         <h3 class="name">Hose Watering Timer</h3>
         <p class="desc">Another hose timer option.</p>
-        <a class="btn" href="https://link.amazon/B04TzihHu" target="_blank" rel="sponsored noopener" aria-label="Get Hose Watering Timer on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B04TzihHu" target="_blank" rel="sponsored noopener" aria-label="View Hose Watering Timer on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-49">
@@ -536,7 +538,7 @@
         <div class="tag">Water &amp; Irrigation</div>
         <h3 class="name">Soaker Hose</h3>
         <p class="desc">Slow, even watering along garden rows.</p>
-        <a class="btn" href="https://link.amazon/B0bPDakew" target="_blank" rel="sponsored noopener" aria-label="Get Soaker Hose on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0bPDakew" target="_blank" rel="sponsored noopener" aria-label="View Soaker Hose on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-54">
@@ -545,7 +547,7 @@
         <div class="tag">Water &amp; Irrigation</div>
         <h3 class="name">Rain Barrel (50 gal)</h3>
         <p class="desc">Collect rainwater for the garden.</p>
-        <a class="btn" href="https://link.amazon/B01FhGNXj" target="_blank" rel="sponsored noopener" aria-label="Get Rain Barrel (50 gal) on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B01FhGNXj" target="_blank" rel="sponsored noopener" aria-label="View Rain Barrel (50 gal) on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-55">
@@ -554,7 +556,7 @@
         <div class="tag">Water &amp; Irrigation</div>
         <h3 class="name">Rain Chain</h3>
         <p class="desc">Guides roof water down to a barrel or bed.</p>
-        <a class="btn" href="https://link.amazon/B05AuP6z2" target="_blank" rel="sponsored noopener" aria-label="Get Rain Chain on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B05AuP6z2" target="_blank" rel="sponsored noopener" aria-label="View Rain Chain on Amazon">View on Amazon</a>
       </div>
     </article>
     <div class="section-title" id="composting-soil" data-category="Composting &amp; Soil">
@@ -567,7 +569,7 @@
         <div class="tag">Composting &amp; Soil</div>
         <h3 class="name">Compost Tumbler</h3>
         <p class="desc">Turn kitchen and garden scraps into compost.</p>
-        <a class="btn" href="https://link.amazon/B08fti0I2" target="_blank" rel="sponsored noopener" aria-label="Get Compost Tumbler on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B08fti0I2" target="_blank" rel="sponsored noopener" aria-label="View Compost Tumbler on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-42">
@@ -576,7 +578,7 @@
         <div class="tag">Composting &amp; Soil</div>
         <h3 class="name">Worm Composting Bin</h3>
         <p class="desc">Make rich worm castings from food scraps.</p>
-        <a class="btn" href="https://link.amazon/B04vpPYTr" target="_blank" rel="sponsored noopener" aria-label="Get Worm Composting Bin on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B04vpPYTr" target="_blank" rel="sponsored noopener" aria-label="View Worm Composting Bin on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-43">
@@ -585,7 +587,7 @@
         <div class="tag">Composting &amp; Soil</div>
         <h3 class="name">Worm Bin</h3>
         <p class="desc">Another worm bin option.</p>
-        <a class="btn" href="https://link.amazon/B08xH8Rxt" target="_blank" rel="sponsored noopener" aria-label="Get Worm Bin on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B08xH8Rxt" target="_blank" rel="sponsored noopener" aria-label="View Worm Bin on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-44">
@@ -594,7 +596,7 @@
         <div class="tag">Composting &amp; Soil</div>
         <h3 class="name">Compost Thermometer</h3>
         <p class="desc">Check that your pile is hot enough to break down.</p>
-        <a class="btn" href="https://link.amazon/B0cbt9jdE" target="_blank" rel="sponsored noopener" aria-label="Get Compost Thermometer on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0cbt9jdE" target="_blank" rel="sponsored noopener" aria-label="View Compost Thermometer on Amazon">View on Amazon</a>
       </div>
     </article>
     <div class="section-title" id="livestock-beekeeping" data-category="Livestock &amp; Beekeeping">
@@ -607,7 +609,7 @@
         <div class="tag">Livestock &amp; Beekeeping</div>
         <h3 class="name">Slow-Feed Hay Net</h3>
         <p class="desc">Cuts hay waste for goats and other livestock.</p>
-        <a class="btn" href="https://link.amazon/B0aInH8GX" target="_blank" rel="sponsored noopener" aria-label="Get Slow-Feed Hay Net on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0aInH8GX" target="_blank" rel="sponsored noopener" aria-label="View Slow-Feed Hay Net on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-58">
@@ -616,7 +618,7 @@
         <div class="tag">Livestock &amp; Beekeeping</div>
         <h3 class="name">Flow Hive</h3>
         <p class="desc">A beehive designed for easier honey harvesting.</p>
-        <a class="btn" href="https://link.amazon/B0dnEhZl9" target="_blank" rel="sponsored noopener" aria-label="Get Flow Hive on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0dnEhZl9" target="_blank" rel="sponsored noopener" aria-label="View Flow Hive on Amazon">View on Amazon</a>
       </div>
     </article>
     <div class="section-title" id="fencing-diy" data-category="Fencing &amp; DIY">
@@ -629,7 +631,7 @@
         <div class="tag">Fencing &amp; DIY</div>
         <h3 class="name">Steel T-Posts</h3>
         <p class="desc">The backbone of most homestead fencing.</p>
-        <a class="btn" href="https://link.amazon/B07pslFOG" target="_blank" rel="sponsored noopener" aria-label="Get Steel T-Posts on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B07pslFOG" target="_blank" rel="sponsored noopener" aria-label="View Steel T-Posts on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-39">
@@ -638,7 +640,7 @@
         <div class="tag">Fencing &amp; DIY</div>
         <h3 class="name">T-Post Driver</h3>
         <p class="desc">Drives fence posts in without a sledgehammer.</p>
-        <a class="btn" href="https://link.amazon/B06C36KSY" target="_blank" rel="sponsored noopener" aria-label="Get T-Post Driver on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B06C36KSY" target="_blank" rel="sponsored noopener" aria-label="View T-Post Driver on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-40">
@@ -647,7 +649,7 @@
         <div class="tag">Fencing &amp; DIY</div>
         <h3 class="name">Hog Ring Pliers Kit</h3>
         <p class="desc">Joins wire fencing and mesh quickly.</p>
-        <a class="btn" href="https://link.amazon/B04w49Eib" target="_blank" rel="sponsored noopener" aria-label="Get Hog Ring Pliers Kit on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B04w49Eib" target="_blank" rel="sponsored noopener" aria-label="View Hog Ring Pliers Kit on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-59">
@@ -656,7 +658,7 @@
         <div class="tag">Fencing &amp; DIY</div>
         <h3 class="name">Exterior Wood Stain (Dark Walnut)</h3>
         <p class="desc">Protects coops, beds and outdoor builds.</p>
-        <a class="btn" href="https://link.amazon/B00zudoXc" target="_blank" rel="sponsored noopener" aria-label="Get Exterior Wood Stain (Dark Walnut) on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B00zudoXc" target="_blank" rel="sponsored noopener" aria-label="View Exterior Wood Stain (Dark Walnut) on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-60">
@@ -665,7 +667,7 @@
         <div class="tag">Fencing &amp; DIY</div>
         <h3 class="name">Cordless Circular Saw</h3>
         <p class="desc">For coop builds and other homestead projects.</p>
-        <a class="btn" href="https://link.amazon/B04tbH3MX" target="_blank" rel="sponsored noopener" aria-label="Get Cordless Circular Saw on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B04tbH3MX" target="_blank" rel="sponsored noopener" aria-label="View Cordless Circular Saw on Amazon">View on Amazon</a>
       </div>
     </article>
     <div class="section-title" id="off-grid-living" data-category="Off-Grid Living">
@@ -678,7 +680,7 @@
         <div class="tag">Off-Grid Living</div>
         <h3 class="name">Solar Oven</h3>
         <p class="desc">Cook with sunlight, no fuel needed.</p>
-        <a class="btn" href="https://link.amazon/B06KbYhto" target="_blank" rel="sponsored noopener" aria-label="Get Solar Oven on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B06KbYhto" target="_blank" rel="sponsored noopener" aria-label="View Solar Oven on Amazon">View on Amazon</a>
       </div>
     </article>
     <article class="card" id="m-57">
@@ -687,7 +689,7 @@
         <div class="tag">Off-Grid Living</div>
         <h3 class="name">Firewood Log Rack</h3>
         <p class="desc">Keeps firewood off the ground and drying.</p>
-        <a class="btn" href="https://link.amazon/B0d7RyEFQ" target="_blank" rel="sponsored noopener" aria-label="Get Firewood Log Rack on Amazon">Get it on Amazon</a>
+        <a class="btn" href="https://link.amazon/B0d7RyEFQ" target="_blank" rel="sponsored noopener" aria-label="View Firewood Log Rack on Amazon">View on Amazon</a>
       </div>
     </article>
   </div>
@@ -697,6 +699,10 @@
   <footer>
     As an Amazon Associate, Calaya earns from qualifying purchases.<br>
     Prices and availability are set by Amazon and may change.
+    <div hidden id="metrics">Allow Google Analytics to measure visits and Amazon link clicks using cookies?
+      <button type="button" id="allow">Allow</button> <button type="button" id="decline">Decline</button>
+      <span role="status" id="choice"></span>
+    </div>
   </footer>
 </div>
 
@@ -764,6 +770,37 @@ grid.addEventListener('keydown', e => {
   if (im && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nextPhoto(im); }
 });
 document.getElementById('q').addEventListener('input', e => { query = e.target.value; render(); });
+</script>
+<script>
+(() => {
+  const id = "";
+  if (!/^G-[A-Z0-9]{6,20}$/.test(id)) return;
+  const key = "calaya-analytics-v1";
+  const el = name => document.getElementById(name);
+  el("metrics").hidden = false;
+  function set(value) {
+    try {localStorage.setItem(key,value)} catch {return}
+    location.reload();
+  }
+  el("allow").onclick = () => set("yes");
+  el("decline").onclick = () => set("no");
+  let consent;
+  try {consent = localStorage.getItem(key)} catch {return}
+  el("choice").textContent = consent === "yes" ? "Enabled" : "Off";
+  if (consent !== "yes") return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments)}
+  gtag("js",new Date());
+  gtag("config",id,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  const script = document.createElement("script");
+  script.src = "https://www.googletagmanager.com/gtag/js?id="+id;
+  script.async = true;
+  document.head.appendChild(script);
+  document.addEventListener("click",e=>{
+    const card = e.target.closest("a.btn")?.closest("article");
+    if (card) gtag("event","affiliate_click",{item_id:card.id});
+  });
+})();
 </script>
 </body>
 </html>
